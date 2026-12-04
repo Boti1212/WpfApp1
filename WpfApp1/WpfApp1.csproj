@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="NetworkHelper">
+      <HintPath>..\..\..\..\Desktop\NetworkHelper.dll v1.4\NetworkHelper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

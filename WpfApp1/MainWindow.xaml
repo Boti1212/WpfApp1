@@ -1,0 +1,247 @@
+﻿<Window x:Class="HBFitnesz.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HB Fitnesz"
+        Height="650"
+        Width="950"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <TabControl>
+
+            <!-- 1. FÜL: SPORTOLÓK -->
+            <TabItem Header="Sportolók">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Adatbeviteli mezők -->
+                    <Grid Grid.Row="0" Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="40"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Content="Név:"
+                               Grid.Row="0"
+                               Grid.Column="0"/>
+
+                        <TextBox x:Name="HBTB_nev"
+                                 Grid.Row="0"
+                                 Grid.Column="1"
+                                 Margin="5"/>
+
+                        <Label Content="Email:"
+                               Grid.Row="0"
+                               Grid.Column="2"/>
+
+                        <TextBox x:Name="HBTB_email"
+                                 Grid.Row="0"
+                                 Grid.Column="3"
+                                 Margin="5"/>
+
+                        <Label Content="Születési dátum:"
+                               Grid.Row="1"
+                               Grid.Column="0"/>
+
+                        <DatePicker x:Name="HBDP_szulDatum"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="5"/>
+                    </Grid>
+
+                    <!-- Gombok -->
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="5">
+
+                        <Button x:Name="HBBT_sportoloRogzit"
+                                Content="Adatrögzítés"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+
+                        <Button x:Name="HBBT_sportoloModositas"
+                                Content="Módosítás"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+
+                        <Button x:Name="HBBT_sportoloTorles"
+                                Content="Törlés"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+                    </StackPanel>
+
+                    <!-- Táblázat -->
+                    <DataGrid x:Name="HBDG_sportoloTablazat"
+                              Grid.Row="2"
+                              Margin="5"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Sportoló ID"
+                                Binding="{Binding sportolo_id}"
+                                Width="100"/>
+
+                            <DataGridTextColumn Header="Név"
+                                Binding="{Binding nev}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Email"
+                                Binding="{Binding email}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Születési dátum"
+                                Binding="{Binding szuletesi_datum}"
+                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- 2. FÜL: EDZÉSEK -->
+            <TabItem Header="Edzések">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Adatbeviteli mezők -->
+                    <Grid Grid.Row="0" Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="40"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Content="Edzés dátuma:"
+                               Grid.Row="0"
+                               Grid.Column="0"/>
+
+                        <DatePicker x:Name="HBDP_edzesdatum"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Margin="5"/>
+
+                        <Label Content="Időtartam:"
+                               Grid.Row="0"
+                               Grid.Column="2"/>
+
+                        <TextBox x:Name="HBTB_idotartam"
+                                 Grid.Row="0"
+                                 Grid.Column="3"
+                                 Margin="5"/>
+
+                        <Label Content="Kalória:"
+                               Grid.Row="1"
+                               Grid.Column="0"/>
+
+                        <TextBox x:Name="HBTB_kaloria"
+                                 Grid.Row="1"
+                                 Grid.Column="1"
+                                 Margin="5"/>
+
+                        <Label Content="Sportoló:"
+                               Grid.Row="1"
+                               Grid.Column="2"/>
+
+                        <ComboBox x:Name="HBCB_sportolo"
+                                  Grid.Row="1"
+                                  Grid.Column="3"
+                                  Margin="5"
+                                  DisplayMemberPath="nev"
+                                  SelectedValuePath="sportolo_id"/>
+                    </Grid>
+
+                    <!-- Gombok -->
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="5">
+
+                        <Button x:Name="HBBT_edzesRogzit"
+                                Content="Adatrögzítés"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+
+                        <Button x:Name="HBBT_edzesModositas"
+                                Content="Módosítás"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+
+                        <Button x:Name="HBBT_edzesTorles"
+                                Content="Törlés"
+                                Width="110"
+                                Margin="5"
+                                Height="30"/>
+                    </StackPanel>
+
+                    <!-- Táblázat -->
+                    <DataGrid x:Name="HBDG_edzesTablazat"
+                              Grid.Row="2"
+                              Margin="5"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Edzés ID"
+                                Binding="{Binding edzes_id}"
+                                Width="70"/>
+
+                            <DataGridTextColumn Header="Edzés dátuma"
+                                Binding="{Binding edzes_datum}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Időtartam"
+                                Binding="{Binding idotartam}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Kalória"
+                                Binding="{Binding kaloria}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Sportoló ID"
+                                Binding="{Binding sportolo_id}"
+                                Width="*"/>
+
+                            <DataGridTextColumn Header="Név"
+                                Binding="{Binding nev}"
+                                Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
+
